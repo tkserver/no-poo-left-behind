@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Apple, Smartphone } from 'lucide-react';
 import appScreen1 from '@/assets/app-screen-1.png';
 import appScreen2 from '@/assets/app-screen-2.png';
 import appScreen3 from '@/assets/app-screen-3.png';
@@ -36,22 +35,8 @@ const Hero = () => {
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               Your trail-friendly companion for responsible dog walking. Drop a GPS pin wherever you leave a poo bag, and get a gentle reminder to pick it up as you pass by later.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                size="lg" 
-                className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-custom-lg text-lg px-8"
-              >
-                Download Now
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground text-lg px-8"
-              >
-                Learn More
-              </Button>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-6 text-sm text-muted-foreground">
+            
+            <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mb-8">
               <div className="flex items-center gap-2">
                 <span className="text-primary text-2xl">✓</span>
                 <span>Offline-first</span>
@@ -63,6 +48,65 @@ const Hero = () => {
               <div className="flex items-center gap-2">
                 <span className="text-primary text-2xl">✓</span>
                 <span>Smart reminders</span>
+              </div>
+            </div>
+
+            {/* QR Codes and App Store Badges */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
+              {/* iOS */}
+              <div className="bg-card rounded-2xl p-6 shadow-custom-md border border-border">
+                <div className="flex items-center gap-3 mb-4">
+                  <Apple className="w-6 h-6 text-foreground" />
+                  <span className="font-semibold">iOS App</span>
+                </div>
+                
+                {/* QR Code Placeholder */}
+                <div className="bg-muted rounded-xl p-4 mb-4 flex items-center justify-center">
+                  <div className="w-[150px] h-[150px] bg-background border-2 border-border rounded-lg flex items-center justify-center text-muted-foreground">
+                    <div className="text-center">
+                      <div className="text-3xl mb-2">📱</div>
+                      <p className="text-xs">QR Code</p>
+                      <p className="text-xs">150x150</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* App Store Badge Placeholder */}
+                <div className="bg-foreground text-background rounded-lg py-3 px-4 flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 transition-opacity">
+                  <Apple size={24} />
+                  <div className="text-left text-xs">
+                    <div className="text-[10px] opacity-80">Download on the</div>
+                    <div className="font-semibold text-sm">App Store</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Android */}
+              <div className="bg-card rounded-2xl p-6 shadow-custom-md border border-border">
+                <div className="flex items-center gap-3 mb-4">
+                  <Smartphone className="w-6 h-6 text-foreground" />
+                  <span className="font-semibold">Android App</span>
+                </div>
+                
+                {/* QR Code Placeholder */}
+                <div className="bg-muted rounded-xl p-4 mb-4 flex items-center justify-center">
+                  <div className="w-[150px] h-[150px] bg-background border-2 border-border rounded-lg flex items-center justify-center text-muted-foreground">
+                    <div className="text-center">
+                      <div className="text-3xl mb-2">🤖</div>
+                      <p className="text-xs">QR Code</p>
+                      <p className="text-xs">150x150</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Play Store Badge Placeholder */}
+                <div className="bg-foreground text-background rounded-lg py-3 px-4 flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 transition-opacity">
+                  <Smartphone size={24} />
+                  <div className="text-left text-xs">
+                    <div className="text-[10px] opacity-80">GET IT ON</div>
+                    <div className="font-semibold text-sm">Google Play</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
