@@ -40,9 +40,16 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
           <div className="animate-fade-in-up">
-            <h1 className="mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Never Forget a Bag Again
-            </h1>
+            <div className="flex items-center gap-4 mb-6">
+              <img 
+                src="/logo.png" 
+                alt="No Poo Left Behind Logo" 
+                className="w-20 h-20 md:w-24 md:h-24"
+              />
+              <h1 className="mb-0 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Never Forget a Bag Again
+              </h1>
+            </div>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               Your trail-friendly companion for responsible dog walking. Drop a GPS pin wherever you leave a poo bag, and get a gentle reminder to pick it up as you pass by later.
             </p>
