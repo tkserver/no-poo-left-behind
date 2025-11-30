@@ -1,0 +1,86 @@
+import { Apple, Smartphone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+const Download = () => {
+  return (
+    <section id="download" className="py-20 px-4 gradient-hero">
+      <div className="container mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="mb-4 text-primary-foreground">Get Started Today</h2>
+          <p className="text-xl text-primary-foreground/90 max-w-2xl mx-auto">
+            Available for iOS and Android. Download now and never leave a bag behind.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {/* iOS */}
+          <div className="bg-background/95 backdrop-blur rounded-3xl p-8 shadow-custom-lg">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-primary/10 p-4 rounded-2xl">
+                <Apple className="w-12 h-12 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold">iOS</h3>
+                <p className="text-muted-foreground">iPhone & iPad</p>
+              </div>
+            </div>
+
+            {/* QR Code Placeholder */}
+            <div className="bg-muted rounded-2xl p-8 mb-6 flex items-center justify-center">
+              <div className="w-[300px] h-[300px] bg-card border-4 border-border rounded-xl flex items-center justify-center text-muted-foreground">
+                <div className="text-center">
+                  <div className="text-6xl mb-4">📱</div>
+                  <p className="text-sm">App Store QR Code</p>
+                  <p className="text-xs mt-2">300 x 300</p>
+                </div>
+              </div>
+            </div>
+
+            <Button className="w-full bg-foreground text-background hover:bg-foreground/90 h-14 text-lg">
+              <Apple className="mr-2" size={24} />
+              Download on App Store
+            </Button>
+          </div>
+
+          {/* Android */}
+          <div className="bg-background/95 backdrop-blur rounded-3xl p-8 shadow-custom-lg">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-secondary/10 p-4 rounded-2xl">
+                <Smartphone className="w-12 h-12 text-secondary" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold">Android</h3>
+                <p className="text-muted-foreground">All devices</p>
+              </div>
+            </div>
+
+            {/* QR Code Placeholder */}
+            <div className="bg-muted rounded-2xl p-8 mb-6 flex items-center justify-center">
+              <div className="w-[300px] h-[300px] bg-card border-4 border-border rounded-xl flex items-center justify-center text-muted-foreground">
+                <div className="text-center">
+                  <div className="text-6xl mb-4">🤖</div>
+                  <p className="text-sm">Play Store QR Code</p>
+                  <p className="text-xs mt-2">300 x 300</p>
+                </div>
+              </div>
+            </div>
+
+            <Button className="w-full bg-foreground text-background hover:bg-foreground/90 h-14 text-lg">
+              <Smartphone className="mr-2" size={24} />
+              Get it on Google Play
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-12 text-center">
+          <p className="text-primary-foreground/80 mb-4">Compatible with iOS 14+ and Android 8+</p>
+          <p className="text-sm text-primary-foreground/70">
+            Requires Location and Notifications permissions for full functionality
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Download;
