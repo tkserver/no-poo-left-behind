@@ -31,9 +31,9 @@ const Hero = () => {
         <img 
           src={heroBackground} 
           alt="Hiking trail background" 
-          className="w-full h-full object-cover opacity-10"
+          className="w-full h-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background"></div>
       </div>
       
       <div className="container mx-auto relative z-10">
