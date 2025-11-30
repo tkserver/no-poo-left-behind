@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Apple, Smartphone } from 'lucide-react';
 import appScreen1 from '@/assets/app-screen-1.png';
 import appScreen2 from '@/assets/app-screen-2.png';
 import appScreen3 from '@/assets/app-screen-3.png';
+import heroBackground from '@/assets/hero-background.jpg';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -24,8 +25,18 @@ const Hero = () => {
   };
 
   return (
-    <section className="pt-32 pb-20 px-4 overflow-hidden">
-      <div className="container mx-auto">
+    <section className="relative pt-32 pb-20 px-4 overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={heroBackground} 
+          alt="Hiking trail background" 
+          className="w-full h-full object-cover opacity-10"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background"></div>
+      </div>
+      
+      <div className="container mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
           <div className="animate-fade-in-up">

@@ -10,8 +10,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-3xl">💩</span>
+            <div className="flex items-center gap-3 mb-4">
+              <img 
+                src="/logo.png" 
+                alt="No Poo Left Behind Logo" 
+                className="w-10 h-10"
+              />
               <span className="text-xl font-bold">No Poo Left Behind</span>
             </div>
             <p className="text-muted-foreground max-w-md">
