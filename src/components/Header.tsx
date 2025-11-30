@@ -31,18 +31,20 @@ const Header = () => {
           <nav className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               link.href.startsWith('#') ? (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={`/${link.href}`}
                   className="text-foreground hover:text-primary transition-colors font-medium"
                   onClick={(e) => {
-                    e.preventDefault();
-                    const element = document.querySelector(link.href);
-                    element?.scrollIntoView({ behavior: 'smooth' });
+                    if (window.location.pathname === '/') {
+                      e.preventDefault();
+                      const element = document.querySelector(link.href);
+                      element?.scrollIntoView({ behavior: 'smooth' });
+                    }
                   }}
                 >
                   {link.label}
-                </a>
+                </Link>
               ) : (
                 <Link
                   key={link.label}
@@ -73,19 +75,23 @@ const Header = () => {
           <nav className="md:hidden mt-4 pb-4 flex flex-col gap-4 animate-fade-in">
             {navLinks.map((link) => (
               link.href.startsWith('#') ? (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={`/${link.href}`}
                   className="text-foreground hover:text-primary transition-colors font-medium"
                   onClick={(e) => {
-                    e.preventDefault();
-                    setIsMenuOpen(false);
-                    const element = document.querySelector(link.href);
-                    element?.scrollIntoView({ behavior: 'smooth' });
+                    if (window.location.pathname === '/') {
+                      e.preventDefault();
+                      setIsMenuOpen(false);
+                      const element = document.querySelector(link.href);
+                      element?.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                      setIsMenuOpen(false);
+                    }
                   }}
                 >
                   {link.label}
-                </a>
+                </Link>
               ) : (
                 <Link
                   key={link.label}
