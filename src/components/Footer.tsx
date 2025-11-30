@@ -65,9 +65,20 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            © {currentYear} No Poo Left Behind. All rights reserved.
-          </p>
+          <div className="text-muted-foreground text-sm text-center md:text-left">
+            <p>© {currentYear} No Poo Left Behind. All rights reserved.</p>
+            <p className="mt-1">
+              Created by{' '}
+              <a 
+                href="https://tonykorologos.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-medium"
+              >
+                Tony Korologos
+              </a>
+            </p>
+          </div>
           <div className="flex gap-4">
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
               <Twitter size={20} />

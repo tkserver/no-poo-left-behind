@@ -1,4 +1,4 @@
-import { MapPin, Bell, CheckCircle, Smartphone } from 'lucide-react';
+import { MapPin, Bell, CheckCircle, Smartphone, ArrowDown } from 'lucide-react';
 
 const HowItWorks = () => {
   const steps = [
@@ -58,33 +58,38 @@ const HowItWorks = () => {
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
-              <div 
-                key={index} 
-                className="relative mb-8 last:mb-0 animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {/* Connecting Line */}
-                {index < steps.length - 1 && (
-                  <div className="absolute left-10 md:left-12 top-24 w-1 h-full bg-gradient-to-b from-border via-border to-transparent -z-10" />
-                )}
+              <div key={index}>
+                <div 
+                  className="animate-fade-in"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className={`flex gap-6 md:gap-8 items-start p-6 md:p-8 rounded-2xl transition-all duration-300 hover:shadow-custom-lg hover:-translate-y-1 ${step.bgColor} border-2 ${step.borderColor}`}>
+                    {/* Icon Circle */}
+                    <div className={`flex-shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-full ${step.iconBg} border-3 ${step.borderColor} flex flex-col items-center justify-center relative z-10 shadow-custom-md`}>
+                      <Icon className={`w-8 h-8 md:w-10 md:h-10 mb-1 ${step.textColor}`} />
+                      <span className={`text-sm font-bold ${step.textColor}`}>
+                        Step {step.number}
+                      </span>
+                    </div>
 
-                <div className={`flex gap-6 md:gap-8 items-start p-6 md:p-8 rounded-2xl transition-all duration-300 hover:shadow-custom-lg hover:-translate-y-1 ${step.bgColor} border-2 ${step.borderColor}`}>
-                  {/* Icon Circle */}
-                  <div className={`flex-shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-full ${step.iconBg} border-3 ${step.borderColor} flex flex-col items-center justify-center relative z-10 shadow-custom-md`}>
-                    <Icon className={`w-8 h-8 md:w-10 md:h-10 mb-1 ${step.textColor}`} />
-                    <span className={`text-sm font-bold ${step.textColor}`}>
-                      Step {step.number}
-                    </span>
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-1 pt-2">
-                    <h3 className="text-2xl md:text-3xl font-bold mb-3">{step.title}</h3>
-                    <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-                      {step.description}
-                    </p>
+                    {/* Content */}
+                    <div className="flex-1 pt-2">
+                      <h3 className="text-2xl md:text-3xl font-bold mb-3">{step.title}</h3>
+                      <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
+
+                {/* Arrow Between Steps */}
+                {index < steps.length - 1 && (
+                  <div className="flex justify-center my-6 animate-fade-in" style={{ animationDelay: `${index * 0.1 + 0.05}s` }}>
+                    <div className={`${step.iconBg} ${step.borderColor} border-2 rounded-full p-3 shadow-custom-md`}>
+                      <ArrowDown className={`w-6 h-6 ${step.textColor} animate-bounce`} style={{ animationDuration: '2s' }} />
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
