@@ -20,6 +20,11 @@ const WhyWeBuiltThis = () => {
               And then... you forget. We've all been there.
             </p>
             <p>
+              Or maybe you're out for a casual walk and your dog goes unexpectedly — but you forgot 
+              to grab bags on the way out. Don't panic! Drop a pin right there, and come back with 
+              a bag in a few minutes. No need to leave it behind or feel guilty about it.
+            </p>
+            <p>
               That's where <strong className="text-primary">No Poo Left Behind</strong> comes in. 
               It's not about excuses — it's about making sure that bag <em>actually</em> makes it home. 
               Drop a pin, get a reminder, pick it up. Simple, effective, and way better than 
