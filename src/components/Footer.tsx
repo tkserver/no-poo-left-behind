@@ -3,6 +3,7 @@ import { Mail, Github, Twitter } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const logoUrl = import.meta.env.BASE_URL + 'logo.png';
 
   return (
     <footer className="bg-muted border-t border-border mt-20">
@@ -12,7 +13,7 @@ const Footer = () => {
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <img 
-                src="/logo.png" 
+                src={logoUrl}
                 alt="No Poo Left Behind Logo" 
                 className="w-10 h-12 object-contain"
               />

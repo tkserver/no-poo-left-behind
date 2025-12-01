@@ -41,7 +41,7 @@ const Hero = () => {
           <div className="animate-fade-in-up bg-background/80 backdrop-blur-sm rounded-2xl p-6 shadow-custom-md border border-border">
             <div className="flex items-center gap-5 mb-6">
               <img 
-                src="/logo.png" 
+                src={import.meta.env.BASE_URL + 'logo.png'} 
                 alt="No Poo Left Behind Logo" 
                 className="w-20 h-24 md:w-28 md:h-32 object-contain"
               />

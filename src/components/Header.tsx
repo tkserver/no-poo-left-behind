@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const logoUrl = import.meta.env.BASE_URL + 'logo.png';
 
   const navLinks = [
     { label: 'Features', href: '#features' },
@@ -20,7 +21,7 @@ const Header = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
             <img 
-              src="/logo.png" 
+              src={logoUrl}
               alt="No Poo Left Behind Logo" 
               className="w-10 h-12 object-contain transition-transform group-hover:scale-110"
             />
@@ -33,10 +34,10 @@ const Header = () => {
               link.href.startsWith('#') ? (
                 <Link
                   key={link.label}
-                  to={`/${link.href}`}
+                  to={link.href}
                   className="text-foreground hover:text-primary transition-colors font-medium"
                   onClick={(e) => {
-                    if (window.location.pathname === '/') {
+                    if (window.location.pathname.endsWith(import.meta.env.BASE_URL)) {
                       e.preventDefault();
                       const element = document.querySelector(link.href);
                       element?.scrollIntoView({ behavior: 'smooth' });
@@ -77,10 +78,10 @@ const Header = () => {
               link.href.startsWith('#') ? (
                 <Link
                   key={link.label}
-                  to={`/${link.href}`}
+                  to={link.href}
                   className="text-foreground hover:text-primary transition-colors font-medium"
                   onClick={(e) => {
-                    if (window.location.pathname === '/') {
+                    if (window.location.pathname.endsWith(import.meta.env.BASE_URL)) {
                       e.preventDefault();
                       setIsMenuOpen(false);
                       const element = document.querySelector(link.href);

@@ -15,7 +15,14 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter
+        basename={
+          import.meta.env.BASE_URL === "/" && typeof window !== "undefined" &&
+          window.location.pathname.startsWith("/no-poo-left-behind/")
+            ? "/no-poo-left-behind/"
+            : import.meta.env.BASE_URL
+        }
+      >
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/privacy" element={<Privacy />} />
