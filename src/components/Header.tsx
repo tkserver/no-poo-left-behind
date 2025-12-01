@@ -22,7 +22,7 @@ const Header = () => {
             <img 
               src="/logo.png" 
               alt="No Poo Left Behind Logo" 
-              className="w-10 h-10 transition-transform group-hover:scale-110"
+              className="w-10 h-12 object-contain transition-transform group-hover:scale-110"
             />
             <span className="text-xl font-bold text-foreground">No Poo Left Behind</span>
           </Link>

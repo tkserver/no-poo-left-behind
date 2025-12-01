@@ -44,7 +44,7 @@ const Hero = () => {
               <img 
                 src="/logo.png" 
                 alt="No Poo Left Behind Logo" 
-                className="w-20 h-20 md:w-24 md:h-24"
+                className="w-16 h-20 md:w-20 md:h-24 object-contain"
               />
               <h1 className="mb-0 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 Never Forget a Bag Again

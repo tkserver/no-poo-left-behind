@@ -14,7 +14,7 @@ const Footer = () => {
               <img 
                 src="/logo.png" 
                 alt="No Poo Left Behind Logo" 
-                className="w-10 h-10"
+                className="w-10 h-12 object-contain"
               />
               <span className="text-xl font-bold">No Poo Left Behind</span>
             </div>
