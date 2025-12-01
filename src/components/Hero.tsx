@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Apple, Smartphone } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Apple, Smartphone, CheckCircle } from 'lucide-react';
 import appScreen1 from '@/assets/app-screen-1.png';
 import appScreen2 from '@/assets/app-screen-2.png';
 import appScreen3 from '@/assets/app-screen-3.png';
-import heroBackground from '@/assets/hero-background.jpg';
+import heroBackground from '@/assets/hero-background.png';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -31,22 +31,21 @@ const Hero = () => {
         <img 
           src={heroBackground} 
           alt="Hiking trail background" 
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-95"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background"></div>
       </div>
       
       <div className="container mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
-          <div className="animate-fade-in-up">
-            <div className="flex items-center gap-4 mb-6">
+          <div className="animate-fade-in-up bg-background/80 backdrop-blur-sm rounded-2xl p-6 shadow-custom-md border border-border">
+            <div className="flex items-center gap-5 mb-6">
               <img 
                 src="/logo.png" 
                 alt="No Poo Left Behind Logo" 
-                className="w-16 h-20 md:w-20 md:h-24 object-contain"
+                className="w-20 h-24 md:w-28 md:h-32 object-contain"
               />
-              <h1 className="mb-0 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <h1 className="mb-0 text-4xl md:text-5xl font-bold text-foreground drop-shadow-md">
                 Never Forget a Bag Again
               </h1>
             </div>
@@ -56,16 +55,22 @@ const Hero = () => {
             
             <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mb-8">
               <div className="flex items-center gap-2">
-                <span className="text-primary text-2xl">✓</span>
-                <span>Offline-first</span>
+                <span className="inline-flex items-center justify-center rounded-full bg-foreground/20 p-1">
+                  <CheckCircle className="w-6 h-6 text-foreground drop-shadow-md" />
+                </span>
+                <span className="text-foreground">Offline-first</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-primary text-2xl">✓</span>
-                <span>Privacy-focused</span>
+                <span className="inline-flex items-center justify-center rounded-full bg-foreground/20 p-1">
+                  <CheckCircle className="w-6 h-6 text-foreground drop-shadow-md" />
+                </span>
+                <span className="text-foreground">Privacy-focused</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-primary text-2xl">✓</span>
-                <span>Smart reminders</span>
+                <span className="inline-flex items-center justify-center rounded-full bg-foreground/20 p-1">
+                  <CheckCircle className="w-6 h-6 text-foreground drop-shadow-md" />
+                </span>
+                <span className="text-foreground">Smart reminders</span>
               </div>
             </div>
 
