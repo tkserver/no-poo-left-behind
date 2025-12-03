@@ -1,5 +1,6 @@
 import { Apple, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import iosQRCode from '@/assets/ios-qrcode.png';
 
 const Download = () => {
   return (
@@ -25,21 +26,28 @@ const Download = () => {
               </div>
             </div>
 
-            {/* QR Code Placeholder */}
-            <div className="bg-muted rounded-2xl p-8 mb-6 flex items-center justify-center">
-              <div className="w-[300px] h-[300px] bg-card border-4 border-border rounded-xl flex items-center justify-center text-muted-foreground">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">📱</div>
-                  <p className="text-sm">App Store QR Code</p>
-                  <p className="text-xs mt-2">300 x 300</p>
-                </div>
-              </div>
-            </div>
+            <a
+              href="https://apps.apple.com/us/app/no-poo-left-behind/id6756034871"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block bg-muted rounded-2xl p-8 mb-6"
+            >
+              <img
+                src={iosQRCode}
+                alt="iOS App QR Code"
+                className="w-[300px] h-[300px] bg-card border-4 border-border rounded-xl object-contain mx-auto"
+              />
+            </a>
 
-            <Button className="w-full bg-foreground text-background hover:bg-foreground/90 h-14 text-lg">
-              <Apple className="mr-2" size={24} />
-              Download on App Store
-            </Button>
+            <a
+              href="https://apps.apple.com/us/app/no-poo-left-behind/id6756034871"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full bg-foreground text-background hover:bg-foreground/90 h-14 text-lg rounded-md flex items-center justify-center gap-2"
+            >
+              <Apple className="mr-1" size={24} />
+              <span>Download on App Store</span>
+            </a>
           </div>
 
           {/* Android */}

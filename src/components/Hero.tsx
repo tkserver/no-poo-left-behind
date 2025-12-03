@@ -4,6 +4,7 @@ import appScreen1 from '@/assets/app-screen-1.png';
 import appScreen2 from '@/assets/app-screen-2.png';
 import appScreen3 from '@/assets/app-screen-3.png';
 import heroBackground from '@/assets/hero-background.png';
+import iosQRCode from '@/assets/ios-qrcode.png';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -46,11 +47,11 @@ const Hero = () => {
                 className="w-20 h-24 md:w-28 md:h-32 object-contain"
               />
               <h1 className="mb-0 text-4xl md:text-5xl font-bold text-foreground drop-shadow-md">
-                Never Forget a Bag Again
+                Never Forget a Poo Pick Up Again
               </h1>
             </div>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Your trail-friendly companion for responsible dog walking. Drop a GPS pin wherever you leave a poo bag, and get a gentle reminder to pick it up as you pass by later.
+              Drop a poo pin when your dog goes—whether you left a waste bag or ran out. Get reminders to return and clean up every time.
             </p>
             
             <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mb-8">
@@ -83,25 +84,31 @@ const Hero = () => {
                   <span className="font-semibold">iOS App</span>
                 </div>
                 
-                {/* QR Code Placeholder */}
-                <div className="bg-muted rounded-xl p-4 mb-4 flex items-center justify-center">
-                  <div className="w-[150px] h-[150px] bg-background border-2 border-border rounded-lg flex items-center justify-center text-muted-foreground">
-                    <div className="text-center">
-                      <div className="text-3xl mb-2">📱</div>
-                      <p className="text-xs">QR Code</p>
-                      <p className="text-xs">150x150</p>
-                    </div>
-                  </div>
-                </div>
+                <a
+                  href="https://apps.apple.com/us/app/no-poo-left-behind/id6756034871"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block bg-muted rounded-xl p-4 mb-4"
+                >
+                  <img
+                    src={iosQRCode}
+                    alt="iOS App QR Code"
+                    className="w-[150px] h-[150px] bg-background border-2 border-border rounded-lg object-contain mx-auto"
+                  />
+                </a>
 
-                {/* App Store Badge Placeholder */}
-                <div className="bg-foreground text-background rounded-lg py-3 px-4 flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 transition-opacity">
+                <a
+                  href="https://apps.apple.com/us/app/no-poo-left-behind/id6756034871"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-foreground text-background rounded-lg py-3 px-4 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                >
                   <Apple size={24} />
                   <div className="text-left text-xs">
                     <div className="text-[10px] opacity-80">Download on the</div>
                     <div className="font-semibold text-sm">App Store</div>
                   </div>
-                </div>
+                </a>
               </div>
 
               {/* Android */}
