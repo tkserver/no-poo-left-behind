@@ -34,10 +34,11 @@ const Header = () => {
               link.href.startsWith('#') ? (
                 <Link
                   key={link.label}
-                  to={link.href}
+                  to={`/${link.href}`}
                   className="text-foreground hover:text-primary transition-colors font-medium"
                   onClick={(e) => {
-                    if (window.location.pathname.endsWith(import.meta.env.BASE_URL)) {
+                    const isHome = window.location.pathname === (import.meta.env.BASE_URL || '/');
+                    if (isHome) {
                       e.preventDefault();
                       const element = document.querySelector(link.href);
                       element?.scrollIntoView({ behavior: 'smooth' });
@@ -56,8 +57,8 @@ const Header = () => {
                 </Link>
               )
             ))}
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-custom-md">
-              Get the App
+            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-custom-md">
+              <Link to="/#download">Get the App</Link>
             </Button>
           </nav>
 
@@ -78,10 +79,11 @@ const Header = () => {
               link.href.startsWith('#') ? (
                 <Link
                   key={link.label}
-                  to={link.href}
+                  to={`/${link.href}`}
                   className="text-foreground hover:text-primary transition-colors font-medium"
                   onClick={(e) => {
-                    if (window.location.pathname.endsWith(import.meta.env.BASE_URL)) {
+                    const isHome = window.location.pathname === (import.meta.env.BASE_URL || '/');
+                    if (isHome) {
                       e.preventDefault();
                       setIsMenuOpen(false);
                       const element = document.querySelector(link.href);
@@ -104,8 +106,8 @@ const Header = () => {
                 </Link>
               )
             ))}
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 w-full">
-              Get the App
+            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 w-full">
+              <Link to="/#download" onClick={() => setIsMenuOpen(false)}>Get the App</Link>
             </Button>
           </nav>
         )}

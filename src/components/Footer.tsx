@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, Github, Twitter } from 'lucide-react';
+import { Mail, X } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -29,19 +29,19 @@ const Footer = () => {
             <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <a href="#features" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link to="/#features" className="text-muted-foreground hover:text-primary transition-colors">
                   Features
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#how-it-works" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link to="/#how-it-works" className="text-muted-foreground hover:text-primary transition-colors">
                   How It Works
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#download" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link to="/#download" className="text-muted-foreground hover:text-primary transition-colors">
                   Download
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -81,13 +81,18 @@ const Footer = () => {
             </p>
           </div>
           <div className="flex gap-4">
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              <Twitter size={20} />
+            <a
+              href="https://x.com/TonyKorologos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <X size={20} />
             </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              <Github size={20} />
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <a
+              href="mailto:tonykorologos@gmail.com"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
               <Mail size={20} />
             </a>
           </div>
