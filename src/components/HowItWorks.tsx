@@ -50,7 +50,7 @@ const HowItWorks = () => {
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="mb-4 text-4xl md:text-5xl font-bold">How It Works</h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Four simple steps to never forget a bag again
+            Four simple steps to never forget a cleanup again
           </p>
         </div>
 
@@ -59,7 +59,7 @@ const HowItWorks = () => {
             const Icon = step.icon;
             return (
               <div key={index}>
-                <div 
+                <div
                   className="animate-fade-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >

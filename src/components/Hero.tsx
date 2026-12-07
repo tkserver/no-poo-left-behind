@@ -5,6 +5,7 @@ import appScreen2 from '@/assets/app-screen-2.png';
 import appScreen3 from '@/assets/app-screen-3.png';
 import heroBackground from '@/assets/hero-background.png';
 import iosQRCode from '@/assets/ios-qrcode.png';
+import androidQRCode from '@/assets/android-qrcode.png';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -29,21 +30,21 @@ const Hero = () => {
     <section className="relative pt-32 pb-20 px-4 overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={heroBackground} 
-          alt="Hiking trail background" 
+        <img
+          src={heroBackground}
+          alt="Hiking trail background"
           className="w-full h-full object-cover opacity-95"
         />
       </div>
-      
+
       <div className="container mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
           <div className="animate-fade-in-up bg-background/80 backdrop-blur-sm rounded-2xl p-6 shadow-custom-md border border-border">
             <div className="flex items-center gap-5 mb-6">
-              <img 
-                src={import.meta.env.BASE_URL + 'logo.png'} 
-                alt="No Poo Left Behind Logo" 
+              <img
+                src={import.meta.env.BASE_URL + 'logo.png'}
+                alt="No Poo Left Behind Logo"
                 className="w-20 h-24 md:w-28 md:h-32 object-contain"
               />
               <h1 className="mb-0 text-4xl md:text-5xl font-bold text-foreground drop-shadow-md">
@@ -53,7 +54,7 @@ const Hero = () => {
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               Drop a poo pin when your dog goes—whether you left a waste bag or ran out. Get reminders to return and clean up every time.
             </p>
-            
+
             <div className="flex flex-wrap gap-6 text-sm text-muted-foreground mb-8">
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center justify-center rounded-full bg-foreground/20 p-1">
@@ -83,7 +84,7 @@ const Hero = () => {
                   <Apple className="w-6 h-6 text-foreground" />
                   <span className="font-semibold">iOS App</span>
                 </div>
-                
+
                 <a
                   href="https://apps.apple.com/us/app/no-poo-left-behind/id6756034871"
                   target="_blank"
@@ -117,26 +118,32 @@ const Hero = () => {
                   <Smartphone className="w-6 h-6 text-foreground" />
                   <span className="font-semibold">Android App</span>
                 </div>
-                
-                {/* QR Code Placeholder */}
-                <div className="bg-muted rounded-xl p-4 mb-4 flex items-center justify-center">
-                  <div className="w-[150px] h-[150px] bg-background border-2 border-border rounded-lg flex items-center justify-center text-muted-foreground">
-                    <div className="text-center">
-                      <div className="text-3xl mb-2">🤖</div>
-                      <p className="text-xs">QR Code</p>
-                      <p className="text-xs">150x150</p>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Play Store Badge Placeholder */}
-                <div className="bg-foreground text-background rounded-lg py-3 px-4 flex items-center justify-center gap-2 cursor-pointer hover:opacity-90 transition-opacity">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.tonykorologos.nopooleftbehind"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block bg-muted rounded-xl p-4 mb-4"
+                >
+                  <img
+                    src={androidQRCode}
+                    alt="Android App QR Code"
+                    className="w-[150px] h-[150px] bg-background border-2 border-border rounded-lg object-contain mx-auto"
+                  />
+                </a>
+
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.tonykorologos.nopooleftbehind"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-foreground text-background rounded-lg py-3 px-4 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                >
                   <Smartphone size={24} />
                   <div className="text-left text-xs">
                     <div className="text-[10px] opacity-80">GET IT ON</div>
                     <div className="font-semibold text-sm">Google Play</div>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -151,9 +158,8 @@ const Hero = () => {
                     key={index}
                     src={screenshot}
                     alt={`App Screenshot ${index + 1}`}
-                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
-                      index === currentSlide ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-                    }`}
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${index === currentSlide ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+                      }`}
                   />
                 ))}
               </div>
@@ -180,9 +186,8 @@ const Hero = () => {
                   <button
                     key={index}
                     onClick={() => setCurrentSlide(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      index === currentSlide ? 'bg-primary w-6' : 'bg-muted-foreground/30'
-                    }`}
+                    className={`w-2 h-2 rounded-full transition-all ${index === currentSlide ? 'bg-primary w-6' : 'bg-muted-foreground/30'
+                      }`}
                     aria-label={`Go to slide ${index + 1}`}
                   />
                 ))}
